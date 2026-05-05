@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: #030508;
+  color: #e8f2f0;
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Hide default scrollbar but keep scroll */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0a0e18; }
+::-webkit-scrollbar-thumb { background: rgba(0,229,200,0.3); border-radius: 2px; }
+
+/* ─── Custom Cursor ──────────────────────────── */
+#cursor-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: #00e5c8;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  box-shadow: 0 0 12px #00e5c8, 0 0 30px rgba(0,229,200,0.4);
+}
+#cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(0,229,200,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease;
+}
+body.hovering #cursor-dot { width: 16px; height: 16px; background: #fff; }
+body.hovering #cursor-ring { width: 48px; height: 48px; border-color: rgba(0,229,200,0.3); }
+
+/* ─── Scanlines overlay ──────────────────────── */
+#scanlines {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 3px,
+    rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px
+  );
+}
+
+/* ─── Page transition wrapper ────────────────── */
+.page-wrap {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ─── Glass card ─────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(100,220,200,0.12);
+  border-radius: 16px;
+}
+
+/* ─── Gradient text ──────────────────────────── */
+.grad-text {
+  background: linear-gradient(135deg, #00e5c8, #7c5cfc, #ff3ca0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-cyan {
+  background: linear-gradient(135deg, #00e5c8, #7c5cfc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow utilities ─────────────────────────── */
+.glow-cyan   { box-shadow: 0 0 30px rgba(0,229,200,0.25); }
+.glow-violet { box-shadow: 0 0 30px rgba(124,92,252,0.25); }
+.glow-rose   { box-shadow: 0 0 30px rgba(255,60,160,0.25); }
+.text-glow   { text-shadow: 0 0 30px rgba(0,229,200,0.5); }
+
+/* ─── Nav active line ────────────────────────── */
+.nav-link {
+  position: relative;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: rgba(210,230,230,0.5);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: #00e5c8;
+  transition: width 0.3s;
+}
+.nav-link:hover, .nav-link.active { color: #00e5c8; }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+/* ─── Button base ────────────────────────────── */
+.btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  padding: 12px 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+  border: none;
+  outline: none;
+}
+.btn-primary {
+  background: #00e5c8;
+  color: #000;
+  box-shadow: 0 0 24px rgba(0,229,200,0.4);
+}
+.btn-primary:hover {
+  background: #fff;
+  box-shadow: 0 0 50px rgba(0,229,200,0.6), 0 0 100px rgba(0,229,200,0.2);
+  transform: translateY(-2px);
+}
+.btn-ghost {
+  background: transparent;
+  color: #e8f2f0;
+  border: 1px solid rgba(100,220,200,0.25);
+  backdrop-filter: blur(10px);
+}
+.btn-ghost:hover {
+  border-color: #00e5c8;
+  color: #00e5c8;
+  transform: translateY(-2px);
+}
+
+/* ─── Section label ──────────────────────────── */
+.section-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  color: #00e5c8;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: #00e5c8;
+}
+
+/* ─── Canvas containers ──────────────────────── */
+canvas { display: block; }
+
+/* ─── Loading screen ─────────────────────────── */
+#loader {
+  position: fixed; inset: 0;
+  background: #030508;
+  z-index: 99997;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
